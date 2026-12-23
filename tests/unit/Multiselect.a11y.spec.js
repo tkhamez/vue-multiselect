@@ -88,4 +88,15 @@ describe.each([false, true])('Multiselect ARIA references (useTeleport: %s)', us
     expect(wrapper.attributes('aria-owns')).toBeUndefined()
     expect(wrapper.attributes('aria-activedescendant')).toBeUndefined()
   })
+
+  test('tag remove icon uses tabindex 0', async () => {
+    await wrapper.setProps({
+      multiple: true,
+      modelValue: ['Henrick Abeler']
+    })
+    await flushPromises()
+
+    const tagIcon = wrapper.get('.multiselect__tag-icon')
+    expect(tagIcon.attributes('tabindex')).toBe('0')
+  })
 })

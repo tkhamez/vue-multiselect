@@ -30,7 +30,7 @@
             <slot name="tag" :option="option" :search="search" :remove="removeElement">
               <span class="multiselect__tag" :key="index" @mousedown.prevent>
                 <span v-text="getOptionLabel(option)"></span>
-                <i tabindex="1" @keydown.enter.prevent="removeElement(option)"
+                <i tabindex="0" @keydown.enter.prevent="removeElement(option)"
                    @mousedown.prevent="removeElement(option)" class="multiselect__tag-icon"></i>
               </span>
             </slot>
