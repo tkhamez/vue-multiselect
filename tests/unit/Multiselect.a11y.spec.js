@@ -99,4 +99,17 @@ describe.each([false, true])('Multiselect ARIA references (useTeleport: %s)', us
     const tagIcon = wrapper.get('.multiselect__tag-icon')
     expect(tagIcon.attributes('tabindex')).toBe('0')
   })
+
+  test('aria-label uses fallback when name is empty', () => {
+    const input = wrapper.get('.multiselect__input')
+    expect(input.attributes('aria-label')).toBe('Search options')
+  })
+
+  test('aria-label uses name when provided', async () => {
+    await wrapper.setProps({ name: 'EVE Character' })
+    await flushPromises()
+
+    const input = wrapper.get('.multiselect__input')
+    expect(input.attributes('aria-label')).toBe('EVE Character search')
+  })
 })

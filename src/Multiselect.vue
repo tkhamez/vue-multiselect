@@ -61,7 +61,7 @@
         :value="search"
         :disabled="disabled"
         :tabindex="tabindex"
-        :aria-label="name + '-searchbox'"
+        :aria-label="name ? name + ' search' : 'Search options'"
         @input="updateSearch($event.target.value)"
         @focus.prevent="activate()"
         @blur.prevent="deactivate()"
