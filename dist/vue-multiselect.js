@@ -793,9 +793,6 @@ var VueMultiselect = (function (exports, vue) {
       },
       isOpen () {
         this.pointerDirty = false;
-      },
-      pointer () {
-        this.$refs.search && this.$refs.search.setAttribute('aria-activedescendant', this.id + '-' + this.pointer.toString());
       }
     },
     methods: {
@@ -1110,6 +1107,14 @@ var VueMultiselect = (function (exports, vue) {
       }
     },
     computed: {
+      listboxId () {
+        return this.isOpen && this.ready ? 'listbox-' + this.id : null
+      },
+      activeDescendantId () {
+        return this.listboxId && this.pointer !== null && this.pointer >= 0 && this.pointer < this.filteredOptions.length
+          ? this.id + '-' + this.pointer
+          : null
+      },
       hasOptionGroup () {
         return this.groupValues && this.groupLabel && this.groupSelect
       },
@@ -1225,7 +1230,7 @@ var VueMultiselect = (function (exports, vue) {
   const _hoisted_5 = ["onKeydown", "onMousedown"];
   const _hoisted_6 = ["textContent"];
   const _hoisted_7 = { class: "multiselect__spinner" };
-  const _hoisted_8 = ["name", "id", "spellcheck", "placeholder", "required", "value", "disabled", "tabindex", "aria-label", "aria-controls"];
+  const _hoisted_8 = ["name", "id", "spellcheck", "placeholder", "required", "value", "disabled", "tabindex", "aria-label", "aria-controls", "aria-activedescendant"];
   const _hoisted_9 = ["id", "aria-multiselectable"];
   const _hoisted_10 = { key: 0 };
   const _hoisted_11 = { class: "multiselect__option" };
@@ -1249,8 +1254,8 @@ var VueMultiselect = (function (exports, vue) {
       onKeyup: _cache[19] || (_cache[19] = vue.withKeys($event => (_ctx.deactivate()), ["esc"])),
       role: "combobox",
       "aria-expanded": _ctx.isOpen,
-      "aria-owns": 'listbox-'+_ctx.id,
-      "aria-activedescendant": _ctx.isOpen && _ctx.pointer !== null ? _ctx.id + '-' + _ctx.pointer : null
+      "aria-owns": $options.listboxId,
+      "aria-activedescendant": $options.activeDescendantId
     }, [
       vue.renderSlot(_ctx.$slots, "caret", { toggle: _ctx.toggle }, () => [
         vue.createElementVNode("div", {
@@ -1282,7 +1287,7 @@ var VueMultiselect = (function (exports, vue) {
                     textContent: vue.toDisplayString(_ctx.getOptionLabel(option))
                   }, null, 8 /* PROPS */, _hoisted_4),
                   vue.createElementVNode("i", {
-                    tabindex: "1",
+                    tabindex: "0",
                     onKeydown: vue.withKeys(vue.withModifiers($event => (_ctx.removeElement(option)), ["prevent"]), ["enter"]),
                     onMousedown: vue.withModifiers($event => (_ctx.removeElement(option)), ["prevent"]),
                     class: "multiselect__tag-icon"
@@ -1327,7 +1332,7 @@ var VueMultiselect = (function (exports, vue) {
               value: _ctx.search,
               disabled: $props.disabled,
               tabindex: $props.tabindex,
-              "aria-label": $props.name + '-searchbox',
+              "aria-label": $props.name ? $props.name + ' search' : 'Search options',
               onInput: _cache[2] || (_cache[2] = $event => (_ctx.updateSearch($event.target.value))),
               onFocus: _cache[3] || (_cache[3] = vue.withModifiers($event => (_ctx.activate()), ["prevent"])),
               onBlur: _cache[4] || (_cache[4] = vue.withModifiers($event => (_ctx.deactivate()), ["prevent"])),
@@ -1339,7 +1344,8 @@ var VueMultiselect = (function (exports, vue) {
                 _cache[9] || (_cache[9] = vue.withKeys(vue.withModifiers($event => (_ctx.removeLastElement()), ["stop"]), ["delete"]))
               ],
               class: "multiselect__input",
-              "aria-controls": 'listbox-'+_ctx.id
+              "aria-controls": $options.listboxId,
+              "aria-activedescendant": $options.activeDescendantId
             }, null, 44 /* STYLE, PROPS, NEED_HYDRATION */, _hoisted_8))
           : vue.createCommentVNode("v-if", true),
         ($options.isSingleLabelVisible)

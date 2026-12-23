@@ -4685,7 +4685,7 @@ var es_regexp_exec = __webpack_require__(7495);
 var es_string_search = __webpack_require__(5746);
 ;// external {"commonjs":"vue","commonjs2":"vue","root":"Vue"}
 const external_commonjs_vue_commonjs2_vue_root_Vue_namespaceObject = require("vue");
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-40.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/Multiselect.vue?vue&type=template&id=c590559c
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-40.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/Multiselect.vue?vue&type=template&id=53377234
 
 
 
@@ -4704,7 +4704,7 @@ var _hoisted_6 = ["textContent"];
 var _hoisted_7 = {
   "class": "multiselect__spinner"
 };
-var _hoisted_8 = ["name", "id", "spellcheck", "placeholder", "required", "value", "disabled", "tabindex", "aria-label", "aria-controls"];
+var _hoisted_8 = ["name", "id", "spellcheck", "placeholder", "required", "value", "disabled", "tabindex", "aria-label", "aria-controls", "aria-activedescendant"];
 var _hoisted_9 = ["id", "aria-multiselectable"];
 var _hoisted_10 = {
   key: 0
@@ -4748,8 +4748,8 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     }, ["esc"])),
     role: "combobox",
     "aria-expanded": _ctx.isOpen,
-    "aria-owns": 'listbox-' + _ctx.id,
-    "aria-activedescendant": _ctx.isOpen && _ctx.pointer !== null ? _ctx.id + '-' + _ctx.pointer : null
+    "aria-owns": $options.listboxId,
+    "aria-activedescendant": $options.activeDescendantId
   }, [(0,external_commonjs_vue_commonjs2_vue_root_Vue_namespaceObject.renderSlot)(_ctx.$slots, "caret", {
     toggle: _ctx.toggle
   }, function () {
@@ -4780,7 +4780,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         }, [(0,external_commonjs_vue_commonjs2_vue_root_Vue_namespaceObject.createElementVNode)("span", {
           textContent: (0,external_commonjs_vue_commonjs2_vue_root_Vue_namespaceObject.toDisplayString)(_ctx.getOptionLabel(option))
         }, null, 8, _hoisted_4), (0,external_commonjs_vue_commonjs2_vue_root_Vue_namespaceObject.createElementVNode)("i", {
-          tabindex: "1",
+          tabindex: "0",
           onKeydown: (0,external_commonjs_vue_commonjs2_vue_root_Vue_namespaceObject.withKeys)((0,external_commonjs_vue_commonjs2_vue_root_Vue_namespaceObject.withModifiers)(function ($event) {
             return _ctx.removeElement(option);
           }, ["prevent"]), ["enter"]),
@@ -4821,7 +4821,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     value: _ctx.search,
     disabled: $props.disabled,
     tabindex: $props.tabindex,
-    "aria-label": $props.name + '-searchbox',
+    "aria-label": $props.name ? $props.name + ' search' : 'Search options',
     onInput: _cache[2] || (_cache[2] = function ($event) {
       return _ctx.updateSearch($event.target.value);
     }),
@@ -4844,7 +4844,8 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       return _ctx.removeLastElement();
     }, ["stop"]), ["delete"]))],
     "class": "multiselect__input",
-    "aria-controls": 'listbox-' + _ctx.id
+    "aria-controls": $options.listboxId,
+    "aria-activedescendant": $options.activeDescendantId
   }, null, 44, _hoisted_8)) : (0,external_commonjs_vue_commonjs2_vue_root_Vue_namespaceObject.createCommentVNode)("", true), $options.isSingleLabelVisible ? ((0,external_commonjs_vue_commonjs2_vue_root_Vue_namespaceObject.openBlock)(), (0,external_commonjs_vue_commonjs2_vue_root_Vue_namespaceObject.createElementBlock)("span", {
     key: 1,
     "class": "multiselect__single",
@@ -4946,7 +4947,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     _: 3
   })], 8, ["to", "disabled"]))], 42, _hoisted_1);
 }
-;// ./src/Multiselect.vue?vue&type=template&id=c590559c
+;// ./src/Multiselect.vue?vue&type=template&id=53377234
 
 // EXTERNAL MODULE: ./node_modules/core-js/modules/es.array.slice.js
 var es_array_slice = __webpack_require__(4782);
@@ -5799,11 +5800,6 @@ var flow = function flow() {
 
 
 
-
-
-
-
-
 /* harmony default export */ const pointerMixin = ({
   data: function data() {
     return {
@@ -5840,9 +5836,6 @@ var flow = function flow() {
     },
     isOpen: function isOpen() {
       this.pointerDirty = false;
-    },
-    pointer: function pointer() {
-      this.$refs.search && this.$refs.search.setAttribute('aria-activedescendant', this.id + '-' + this.pointer.toString());
     }
   },
   methods: {
@@ -6144,6 +6137,12 @@ var flow = function flow() {
     };
   },
   computed: {
+    listboxId: function listboxId() {
+      return this.isOpen && this.ready ? 'listbox-' + this.id : null;
+    },
+    activeDescendantId: function activeDescendantId() {
+      return this.listboxId && this.pointer !== null && this.pointer >= 0 && this.pointer < this.filteredOptions.length ? this.id + '-' + this.pointer : null;
+    },
     hasOptionGroup: function hasOptionGroup() {
       return this.groupValues && this.groupLabel && this.groupSelect;
     },
@@ -6241,10 +6240,10 @@ var flow = function flow() {
 });
 ;// ./src/Multiselect.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-12.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/Multiselect.vue?vue&type=style&index=0&id=c590559c&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-12.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-12.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-12.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/Multiselect.vue?vue&type=style&index=0&id=53377234&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/Multiselect.vue?vue&type=style&index=0&id=c590559c&lang=css
+;// ./src/Multiselect.vue?vue&type=style&index=0&id=53377234&lang=css
 
 // EXTERNAL MODULE: ./node_modules/vue-loader/dist/exportHelper.js
 var exportHelper = __webpack_require__(6262);
